@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rabino Yonatán Galed — Acceso único</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1a16;
+    --ink-soft:#262320;
+    --parchment:#ece4d3;
+    --parchment-dim:#cfc4ab;
+    --gold:#b98b3e;
+    --gold-dim:#8a6a32;
+    --stone:#7c8a76;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--parchment);
+    font-family:'Source Sans 3', sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    overflow-x:hidden;
+  }
+
+  .watermark{
+    position:absolute;
+    top:-2.2rem;
+    right:1rem;
+    font-family:'Frank Ruhl Libre', serif;
+    font-size:14rem;
+    line-height:1;
+    color:var(--parchment);
+    opacity:0.035;
+    pointer-events:none;
+    user-select:none;
+  }
+
+  header{
+    width:100%;
+    max-width:760px;
+    padding:3.2rem 1.5rem 1.8rem;
+    text-align:center;
+    position:relative;
+    animation:rise 0.7s ease-out both;
+  }
+
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:0.55rem;
+    font-size:0.78rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:1rem;
+  }
+
+  .eyebrow svg{width:16px;height:16px;flex-shrink:0;}
+
+  h1{
+    font-family:'Frank Ruhl Libre', serif;
+    font-weight:700;
+    font-size:clamp(1.9rem, 5vw, 2.9rem);
+    margin:0 0 0.7rem;
+    color:var(--parchment);
+  }
+
+  .subtitle{
+    font-size:1.02rem;
+    line-height:1.55;
+    color:var(--parchment-dim);
+    max-width:520px;
+    margin:0 auto;
+  }
+
+  .rule{
+    width:64px;
+    height:1px;
+    background:var(--gold-dim);
+    margin:1.6rem auto 0;
+  }
+
+  main{
+    width:100%;
+    max-width:920px;
+    padding:0 1.2rem 1rem;
+    animation:rise 0.9s ease-out both;
+  }
+
+  .frame{
+    background:var(--ink-soft);
+    border:1px solid #3a352c;
+    border-radius:6px;
+    padding:0.6rem;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.7);
+  }
+
+  .player{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    border-radius:3px;
+    overflow:hidden;
+  }
+
+  .player iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:0;
+  }
+
+  footer{
+    width:100%;
+    max-width:760px;
+    padding:2.2rem 1.5rem 3rem;
+    text-align:center;
+  }
+
+  footer p{
+    font-size:0.85rem;
+    line-height:1.6;
+    color:var(--parchment-dim);
+    margin:0;
+  }
+
+  footer .mark{
+    font-family:'Frank Ruhl Libre', serif;
+    color:var(--gold);
+    font-size:0.95rem;
+    margin-bottom:0.6rem;
+    letter-spacing:0.02em;
+  }
+
+  @keyframes rise{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    header, main{animation:none;}
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+  <span class="watermark" aria-hidden="true">אור</span>
+
+  <header>
+    <div class="eyebrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M12 2C9 6 7 9 7 12.5C7 16 9.2 18.5 12 18.5C14.8 18.5 17 16 17 12.5C17 9 15 6 12 2Z"/>
+        <path d="M12 8C10.8 10 10 11.3 10 13C10 14.6 10.9 15.8 12 15.8C13.1 15.8 14 14.6 14 13C14 11.3 13.2 10 12 8Z"/>
+      </svg>
+      Acceso único
+    </div>
+    <h1>Rabino Yonatán Galed</h1>
+    <p class="subtitle">Esta página abre una sola puerta: el canal oficial del Rab Yonatán D. Galed, en Jerusalén. Nada más entra aquí — ni búsqueda, ni sugerencias, ni otro canal.</p>
+    <div class="rule"></div>
+  </header>
+
+  <main>
+    <div class="frame">
+      <div class="player">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/videoseries?list=UUca-blTOzoIcD3ZsI1hNubQ&rel=0"
+          title="Canal oficial del Rabino Yonatán Galed"
+          allow="accelerometer; encrypted-media; picture-in-picture"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="mark">שמירה</div>
+    <p>Página personal de uso individual. No contiene enlaces a youtube.com ni a ningún otro canal o video fuera de esta lista.</p>
+  </footer>
+
+</body>
+</html>
